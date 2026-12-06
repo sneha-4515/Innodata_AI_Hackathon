@@ -1,0 +1,66 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..09c9530 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1032,6 +1032,8 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    pre_invoke: t.Callable[..., t.Any] | list[t.Callable[..., t.Any]] | None
++    post_invoke: t.Callable[..., t.Any] | list[t.Callable[..., t.Any]] | None
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1049,8 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        pre_invoke: t.Callable[..., t.Any] | list[t.Callable[..., t.Any]] | None = None,
++        post_invoke: t.Callable[..., t.Any] | list[t.Callable[..., t.Any]] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1080,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.pre_invoke = pre_invoke
++        self.post_invoke = post_invoke
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1410,8 +1416,33 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        def _run_hooks(hooks: t.Callable[..., t.Any] | list[t.Callable[..., t.Any]] | None) -> None:
++            if hooks is None:
++                return
++            if callable(hooks):
++                hook_list = [hooks]
++            else:
++                hook_list = list(hooks)
++            for hook in hook_list:
++                sig = inspect.signature(hook)
++                has_varargs = any(p.kind == p.VAR_POSITIONAL or p.kind == p.VAR_KEYWORD for p in sig.parameters.values())
++                params = list(sig.parameters.values())
++                if len(params) == 1 and params[0].kind in (params[0].POSITIONAL_ONLY, params[0].POSITIONAL_OR_KEYWORD, params[0].KEYWORD_ONLY) and not has_varargs:
++                    ctx.invoke(hook, ctx)
++                else:
++                    try:
++                        ctx.invoke(hook, **ctx.params)
++                    except TypeError:
++                        ctx.invoke(hook, ctx)
++
++        _run_hooks(self.pre_invoke)
++
++        rv = None
+         if self.callback is not None:
+-            return ctx.invoke(self.callback, **ctx.params)
++            rv = ctx.invoke(self.callback, **ctx.params)
++
++        _run_hooks(self.post_invoke)
++        return rv
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

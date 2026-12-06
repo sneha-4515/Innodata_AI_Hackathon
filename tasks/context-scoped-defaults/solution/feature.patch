@@ -1,0 +1,51 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c886c60 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -340,6 +340,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _context_defaults: dict[str, t.Any]
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -515,6 +516,7 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        self._context_defaults = dict(parent._context_defaults) if parent is not None else {}
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -786,8 +788,16 @@ class Context:
+         self, name: str, call: t.Literal[False] = ...
+     ) -> t.Any | t.Callable[[], t.Any] | None: ...
+ 
++    def set_default(self, name: str, value: t.Any) -> None:
++        """Set a context-scoped default for a parameter.
++
++        :param name: Name of the parameter.
++        :param value: Default value to set.
++        """
++        self._context_defaults[name] = value
++
+     def lookup_default(self, name: str, call: bool = True) -> t.Any | None:
+-        """Get the default for a parameter from :attr:`default_map`.
++        """Get the default for a parameter from context defaults or :attr:`default_map`.
+ 
+         :param name: Name of the parameter.
+         :param call: If the default is a callable, call it. Disable to
+@@ -796,6 +806,12 @@ class Context:
+         .. versionchanged:: 8.0
+             Added the ``call`` parameter.
+         """
++        if name in self._context_defaults:
++            value = self._context_defaults[name]
++            if call and callable(value):
++                return value()
++            return value
++
+         if not self._default_map_has(name):
+             return None
+ 

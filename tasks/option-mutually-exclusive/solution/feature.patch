@@ -1,0 +1,64 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8d44c60 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1371,9 +1371,34 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params_to_process = iter_params_for_processing(param_order, self.get_params(ctx))
++        for param in params_to_process:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        # Check mutually exclusive options
++        provided_opts = []
++        for param in params_to_process:
++            if isinstance(param, Option) and param.mutually_exclusive:
++                if ctx.get_parameter_source(param.name) is ParameterSource.COMMANDLINE:
++                    provided_opts.append(param)
++                for target in param.mutually_exclusive:
++                    target_name = target.name if isinstance(target, Option) else target.replace("-", "_").lower()
++                    if ctx.get_parameter_source(target_name) is ParameterSource.COMMANDLINE:
++                        provided_opts.append(param)
++                        break
++
++        # Check direct violations across all mutually exclusive pairs/groups
++        checked_pairs = set()
++        for param in params_to_process:
++            if not isinstance(param, Option) or not param.mutually_exclusive:
++                continue
++            if ctx.get_parameter_source(param.name) is not ParameterSource.COMMANDLINE:
++                continue
++            for target in param.mutually_exclusive:
++                target_name = target.name if isinstance(target, Option) else target.replace("-", "_").lower()
++                if ctx.get_parameter_source(target_name) is ParameterSource.COMMANDLINE:
++                    raise UsageError(f"Option {param.get_error_hint(ctx)} is mutually exclusive with {target_name}.", ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2976,6 +3001,7 @@ class Option(Parameter):
+ 
+     count: bool
+     allow_from_autoenv: bool
++    mutually_exclusive: list[str | Option]
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
+@@ -2999,6 +3025,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        mutually_exclusive: cabc.Sequence[str | Option] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3050,6 +3077,7 @@ class Option(Parameter):
+             self.default = 0
+ 
+         self.allow_from_autoenv = allow_from_autoenv
++        self.mutually_exclusive = list(mutually_exclusive) if mutually_exclusive else []
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar

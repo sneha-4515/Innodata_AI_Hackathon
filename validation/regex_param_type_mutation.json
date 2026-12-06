@@ -1,0 +1,57 @@
+{
+  "task_slug": "regex-param-type",
+  "total_mutants": 6,
+  "killed_mutants": 5,
+  "survived_mutants": 1,
+  "kill_rate": 0.8333,
+  "outcomes": [
+    {
+      "mutant_id": "M1",
+      "file_path": "src/click/types.py",
+      "line_number": 317,
+      "description": "disable_raise: `raise ValueError(f\"Invalid regex pattern: {pattern}: {e}\")` -> `pass`",
+      "killed": true,
+      "failing_tests": 1
+    },
+    {
+      "mutant_id": "M2",
+      "file_path": "src/click/types.py",
+      "line_number": 324,
+      "description": "negate_if: `if self._regex.fullmatch(s):` -> `if not (self._regex.fullmatch(s)):`",
+      "killed": true,
+      "failing_tests": 8
+    },
+    {
+      "mutant_id": "M3",
+      "file_path": "src/click/types.py",
+      "line_number": 325,
+      "description": "nullify_return: `return s` -> `return None`",
+      "killed": true,
+      "failing_tests": 5
+    },
+    {
+      "mutant_id": "M4",
+      "file_path": "src/click/types.py",
+      "line_number": 326,
+      "description": "disable_self_fail: `self.fail(f\"Value '{s}' does not match pattern: {self.pattern}\", param, ctx)` -> `return value`",
+      "killed": true,
+      "failing_tests": 4
+    },
+    {
+      "mutant_id": "M5",
+      "file_path": "src/click/types.py",
+      "line_number": 329,
+      "description": "nullify_return: `return f\"<{self.name.upper()}>\"` -> `return None`",
+      "killed": true,
+      "failing_tests": 2
+    },
+    {
+      "mutant_id": "M6",
+      "file_path": "src/click/types.py",
+      "line_number": 332,
+      "description": "nullify_return: `return f\"RegexParamType(pattern={self.pattern!r}, flags={self.flags}, name={self.name!r})\"` -> `return None`",
+      "killed": false,
+      "failing_tests": 0
+    }
+  ]
+}

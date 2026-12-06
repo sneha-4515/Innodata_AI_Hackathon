@@ -1,0 +1,12 @@
+{
+  "test_file": "tests/test_feature_regex_param_type.py",
+  "tests": [
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_valid_match",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_invalid_match",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_flags",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_compiled_pattern",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_invalid_pattern",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_repr",
+    "tests/test_feature_regex_param_type.py::test_regex_param_type_argument"
+  ]
+}

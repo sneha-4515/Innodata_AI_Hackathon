@@ -1,0 +1,10 @@
+{
+  "test_file": "tests/test_feature_help_option_grouping.py",
+  "tests": [
+    "tests/test_feature_help_option_grouping.py::test_custom_option_grouping",
+    "tests/test_feature_help_option_grouping.py::test_multiple_custom_groups",
+    "tests/test_feature_help_option_grouping.py::test_same_group_multiple_options",
+    "tests/test_feature_help_option_grouping.py::test_group_ordering_preserved",
+    "tests/test_feature_help_option_grouping.py::test_help_option_stays_in_options"
+  ]
+}

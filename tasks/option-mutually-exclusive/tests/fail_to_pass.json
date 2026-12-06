@@ -1,0 +1,10 @@
+{
+  "test_file": "tests/test_feature_option_mutually_exclusive.py",
+  "tests": [
+    "tests/test_feature_option_mutually_exclusive.py::test_mutually_exclusive_basic",
+    "tests/test_feature_option_mutually_exclusive.py::test_mutually_exclusive_with_option_objects",
+    "tests/test_feature_option_mutually_exclusive.py::test_mutually_exclusive_subset_and_none",
+    "tests/test_feature_option_mutually_exclusive.py::test_mutually_exclusive_aliases_and_dashes",
+    "tests/test_feature_option_mutually_exclusive.py::test_mutually_exclusive_with_required_interaction"
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "repo_name": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "model": "gemini-3.5-flash-lite",
+  "tasks_generated": 5,
+  "tasks_valid": 5,
+  "validations": [
+    {
+      "task_slug": "option-mutually-exclusive",
+      "nop_reward": 0.0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 5,
+      "nop_regression_failed": 0,
+      "oracle_reward": 1.0,
+      "oracle_feature_passed": 5,
+      "oracle_feature_failed": 0,
+      "oracle_regression_failed": 0,
+      "repair_attempts": 0,
+      "valid": true,
+      "error_message": ""
+    },
+    {
+      "task_slug": "context-scoped-defaults",
+      "nop_reward": 0.0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 6,
+      "nop_regression_failed": 0,
+      "oracle_reward": 1.0,
+      "oracle_feature_passed": 6,
+      "oracle_feature_failed": 0,
+      "oracle_regression_failed": 0,
+      "repair_attempts": 0,
+      "valid": true,
+      "error_message": ""
+    },
+    {
+      "task_slug": "regex-param-type",
+      "nop_reward": 0.0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 1,
+      "nop_regression_failed": 0,
+      "oracle_reward": 1.0,
+      "oracle_feature_passed": 7,
+      "oracle_feature_failed": 0,
+      "oracle_regression_failed": 0,
+      "repair_attempts": 0,
+      "valid": true,
+      "error_message": ""
+    },
+    {
+      "task_slug": "help-option-grouping",
+      "nop_reward": 0.0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 5,
+      "nop_regression_failed": 0,
+      "oracle_reward": 1.0,
+      "oracle_feature_passed": 5,
+      "oracle_feature_failed": 0,
+      "oracle_regression_failed": 0,
+      "repair_attempts": 3,
+      "valid": true,
+      "error_message": ""
+    },
+    {
+      "task_slug": "command-pre-post-hooks",
+      "nop_reward": 0.0,
+      "nop_feature_passed": 0,
+      "nop_feature_failed": 6,
+      "nop_regression_failed": 0,
+      "oracle_reward": 1.0,
+      "oracle_feature_passed": 6,
+      "oracle_feature_failed": 0,
+      "oracle_regression_failed": 0,
+      "repair_attempts": 3,
+      "valid": true,
+      "error_message": ""
+    }
+  ],
+  "mutations": [
+    {
+      "task_slug": "option-mutually-exclusive",
+      "total_mutants": 8,
+      "killed_mutants": 5,
+      "survived_mutants": 3,
+      "kill_rate": 0.625,
+      "outcomes": [
+        {
+          "mutant_id": "M1",
+          "file_path": "src/click/core.py",
+          "line_number": 1375,
+          "description": "flip_in_to_not_in: `for param in params_to_process:` -> `for param not in params_to_process:`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M2",
+          "file_path": "src/click/core.py",
+          "line_number": 1380,
+          "description": "flip_in_to_not_in: `for param in params_to_process:` -> `for param not in params_to_process:`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M3",
+          "file_path": "src/click/core.py",
+          "line_number": 1381,
+          "description": "flip_and_to_or: `if isinstance(param, Option) and param.mutually_exclusive:` -> `if isinstance(param, Option) or param.mutually_exclusive:`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M4",
+          "file_path": "src/click/core.py",
+          "line_number": 1382,
+          "description": "negate_if: `if ctx.get_parameter_source(param.name) is ParameterSource.COMMANDLINE:` -> `if not (ctx.get_parameter_source(param.name) is ParameterSource.COMMANDLINE):`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M5",
+          "file_path": "src/click/core.py",
+          "line_number": 1384,
+          "description": "flip_in_to_not_in: `for target in param.mutually_exclusive:` -> `for target not in param.mutually_exclusive:`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M6",
+          "file_path": "src/click/core.py",
+          "line_number": 1386,
+          "description": "negate_if: `if ctx.get_parameter_source(target_name) is ParameterSource.COMMANDLINE:` -> `if not (ctx.get_parameter_source(target_name) is ParameterSource.COMMANDLINE):`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M7",
+          "file_path": "src/click/core.py",
+          "line_number": 1392,
+          "description": "flip_in_to_not_in: `for param in params_to_process:` -> `for param not in params_to_process:`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M8",
+          "file_path": "src/click/core.py",
+          "line_number": 1393,
+          "description": "negate_if_not: `if not isinstance(param, Option) or not param.mutually_exclusive:` -> `if isinstance(param, Option) or not param.mutually_exclusive:`",
+          "killed": true,
+          "failing_tests": 4
+        }
+      ]
+    },
+    {
+      "task_slug": "context-scoped-defaults",
+      "total_mutants": 7,
+      "killed_mutants": 4,
+      "survived_mutants": 3,
+      "kill_rate": 0.5714,
+      "outcomes": [
+        {
+          "mutant_id": "M1",
+          "file_path": "src/click/core.py",
+          "line_number": 519,
+          "description": "flip_is_not_none: `self._context_defaults = dict(parent._context_defaults) if parent is not None else {}` -> `self._context_defaults = dict(parent._context_defaults) if parent is None else {}`",
+          "killed": true,
+          "failing_tests": 6
+        },
+        {
+          "mutant_id": "M2",
+          "file_path": "src/click/core.py",
+          "line_number": 809,
+          "description": "flip_in_to_not_in: `if name in self._context_defaults:` -> `if name not in self._context_defaults:`",
+          "killed": true,
+          "failing_tests": 6
+        },
+        {
+          "mutant_id": "M3",
+          "file_path": "src/click/core.py",
+          "line_number": 811,
+          "description": "flip_and_to_or: `if call and callable(value):` -> `if call or callable(value):`",
+          "killed": true,
+          "failing_tests": 4
+        },
+        {
+          "mutant_id": "M4",
+          "file_path": "src/click/core.py",
+          "line_number": 812,
+          "description": "nullify_return: `return value()` -> `return None`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M5",
+          "file_path": "src/click/core.py",
+          "line_number": 813,
+          "description": "nullify_return: `return value` -> `return None`",
+          "killed": true,
+          "failing_tests": 4
+        },
+        {
+          "mutant_id": "M6",
+          "file_path": "src/click/core.py",
+          "line_number": 2040,
+          "description": "nullify_return: `return value` -> `return None`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M7",
+          "file_path": "src/click/core.py",
+          "line_number": 3708,
+          "description": "nullify_return: `return value` -> `return None`",
+          "killed": false,
+          "failing_tests": 0
+        }
+      ]
+    },
+    {
+      "task_slug": "regex-param-type",
+      "total_mutants": 7,
+      "killed_mutants": 7,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "M1",
+          "file_path": "src/click/types.py",
+          "line_number": 907,
+          "description": "negate_if: `if isinstance(pattern, re.Pattern):` -> `if not (isinstance(pattern, re.Pattern)):`",
+          "killed": true,
+          "failing_tests": 7
+        },
+        {
+          "mutant_id": "M2",
+          "file_path": "src/click/types.py",
+          "line_number": 908,
+          "description": "negate_if: `if flags:` -> `if not (flags):`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M3",
+          "file_path": "src/click/types.py",
+          "line_number": 909,
+          "description": "disable_raise: `raise ValueError(` -> `pass`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M4",
+          "file_path": "src/click/types.py",
+          "line_number": 919,
+          "description": "disable_raise: `raise ValueError(f\"Invalid regular expression pattern: {e}\") from e` -> `pass`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M5",
+          "file_path": "src/click/types.py",
+          "line_number": 925,
+          "description": "negate_if_not: `if not self.regex.search(value_str):` -> `if self.regex.search(value_str):`",
+          "killed": true,
+          "failing_tests": 4
+        },
+        {
+          "mutant_id": "M6",
+          "file_path": "src/click/types.py",
+          "line_number": 933,
+          "description": "nullify_return: `return value_str` -> `return None`",
+          "killed": true,
+          "failing_tests": 3
+        },
+        {
+          "mutant_id": "M7",
+          "file_path": "src/click/types.py",
+          "line_number": 936,
+          "description": "nullify_return: `return f\"RegexParamType({self.pattern!r})\"` -> `return None`",
+          "killed": true,
+          "failing_tests": 1
+        }
+      ]
+    },
+    {
+      "task_slug": "help-option-grouping",
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "survived_mutants": 0,
+      "kill_rate": 1.0,
+      "outcomes": [
+        {
+          "mutant_id": "M1",
+          "file_path": "src/click/core.py",
+          "line_number": 1301,
+          "description": "flip_is_not_none: `if rv is not None and isinstance(param, Option):` -> `if rv is None and isinstance(param, Option):`",
+          "killed": true,
+          "failing_tests": 5
+        },
+        {
+          "mutant_id": "M2",
+          "file_path": "src/click/core.py",
+          "line_number": 1305,
+          "description": "flip_in_to_not_in: `for group_name, opts in groups.items():` -> `for group_name, opts not in groups.items():`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M3",
+          "file_path": "src/click/core.py",
+          "line_number": 1306,
+          "description": "negate_if: `if opts:` -> `if not (opts):`",
+          "killed": true,
+          "failing_tests": 5
+        }
+      ]
+    },
+    {
+      "task_slug": "command-pre-post-hooks",
+      "total_mutants": 8,
+      "killed_mutants": 4,
+      "survived_mutants": 4,
+      "kill_rate": 0.5,
+      "outcomes": [
+        {
+          "mutant_id": "M1",
+          "file_path": "src/click/core.py",
+          "line_number": 763,
+          "description": "nullify_return: `return rv` -> `return None`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M2",
+          "file_path": "src/click/core.py",
+          "line_number": 1182,
+          "description": "nullify_return: `return rv` -> `return None`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M3",
+          "file_path": "src/click/core.py",
+          "line_number": 1420,
+          "description": "flip_is_none: `if hooks is None:` -> `if hooks is not None:`",
+          "killed": true,
+          "failing_tests": 6
+        },
+        {
+          "mutant_id": "M4",
+          "file_path": "src/click/core.py",
+          "line_number": 1422,
+          "description": "negate_if: `if callable(hooks):` -> `if not (callable(hooks)):`",
+          "killed": true,
+          "failing_tests": 5
+        },
+        {
+          "mutant_id": "M5",
+          "file_path": "src/click/core.py",
+          "line_number": 1426,
+          "description": "flip_in_to_not_in: `for hook in hook_list:` -> `for hook not in hook_list:`",
+          "killed": true,
+          "failing_tests": 1
+        },
+        {
+          "mutant_id": "M6",
+          "file_path": "src/click/core.py",
+          "line_number": 1428,
+          "description": "flip_eq_to_neq: `has_varargs = any(p.kind == p.VAR_POSITIONAL or p.kind == p.VAR_KEYWORD for p in sig.parameters.values())` -> `has_varargs = any(p.kind != p.VAR_POSITIONAL or p.kind == p.VAR_KEYWORD for p in sig.parameters.values())`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M7",
+          "file_path": "src/click/core.py",
+          "line_number": 1430,
+          "description": "flip_eq_to_neq: `if len(params) == 1 and params[0].kind in (params[0].POSITIONAL_ONLY, params[0].POSITIONAL_OR_KEYWORD, params[0].KEYWORD_ONLY) and not has_varargs:` -> `if len(params) != 1 and params[0].kind in (params[0].POSITIONAL_ONLY, params[0].POSITIONAL_OR_KEYWORD, params[0].KEYWORD_ONLY) and not has_varargs:`",
+          "killed": false,
+          "failing_tests": 0
+        },
+        {
+          "mutant_id": "M8",
+          "file_path": "src/click/core.py",
+          "line_number": 1445,
+          "description": "nullify_return: `return rv` -> `return None`",
+          "killed": true,
+          "failing_tests": 3
+        }
+      ]
+    }
+  ],
+  "status": "success"
+}

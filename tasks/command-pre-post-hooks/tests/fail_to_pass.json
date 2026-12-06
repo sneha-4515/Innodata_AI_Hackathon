@@ -1,0 +1,11 @@
+{
+  "test_file": "tests/test_feature_command_pre_post_hooks.py",
+  "tests": [
+    "tests/test_feature_command_pre_post_hooks.py::test_pre_invoke_basic",
+    "tests/test_feature_command_pre_post_hooks.py::test_post_invoke_basic",
+    "tests/test_feature_command_pre_post_hooks.py::test_multiple_pre_and_post_hooks",
+    "tests/test_feature_command_pre_post_hooks.py::test_pre_invoke_modifies_params",
+    "tests/test_feature_command_pre_post_hooks.py::test_pre_invoke_abort_stops_execution",
+    "tests/test_feature_command_pre_post_hooks.py::test_post_invoke_not_run_on_exception"
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "option-mutually-exclusive",
+    "title": "Mutually Exclusive Options",
+    "variation_axis": "Parameter & Option Interaction Rules",
+    "summary": "Allow options to be declared as mutually exclusive, so that specifying more than one from a defined set results in a usage error.",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/exceptions.py"
+    ],
+    "public_api_changes": [
+      "New Option parameter: mutually_exclusive (list of option names or Option objects)",
+      "UsageError raised if mutually exclusive options are specified together"
+    ],
+    "edge_cases": [
+      "Specifying all mutually exclusive options together",
+      "Specifying a subset of mutually exclusive options",
+      "Using aliases or secondary option names",
+      "Interaction with required options"
+    ],
+    "rationale": "Mutually exclusive option logic is a common CLI need, not natively supported in Click. This is distinct from other interaction rules (like required-if) and ensures users can't select conflicting options."
+  },
+  {
+    "slug": "context-scoped-defaults",
+    "title": "Context-Scoped Parameter Defaults",
+    "variation_axis": "Context & Configuration Resolution",
+    "summary": "Enable command contexts to override parameter default values dynamically, allowing for context-aware CLI behavior (e.g., from config files or parent commands).",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/globals.py"
+    ],
+    "public_api_changes": [
+      "Context.set_default(param_name, value) method",
+      "Parameters resolve default from context before falling back to static default"
+    ],
+    "edge_cases": [
+      "Nested contexts with conflicting defaults",
+      "Explicit user values overriding context defaults",
+      "Default value types must match parameter type"
+    ],
+    "rationale": "Dynamic default resolution is common in real-world CLIs, especially with config files or parent-child command relationships. This is distinct from envvar/static default handling."
+  },
+  {
+    "slug": "regex-param-type",
+    "title": "Regex-Constrained String Parameter Type",
+    "variation_axis": "Custom Parameter Types & Validation",
+    "summary": "Introduce a RegexParamType to allow options/arguments to only accept values matching a user-supplied regular expression.",
+    "target_modules": [
+      "src/click/types.py"
+    ],
+    "public_api_changes": [
+      "New RegexParamType class (subclass of ParamType)",
+      "Option/Argument(type=RegexParamType(pattern=...))"
+    ],
+    "edge_cases": [
+      "Empty string input",
+      "Invalid regex patterns at construction",
+      "Case sensitivity and multiline regex flags"
+    ],
+    "rationale": "Pattern-constrained input is a frequent validation need, and a RegexParamType is a reusable, testable solution. This is distinct from Choice or custom callbacks."
+  },
+  {
+    "slug": "help-option-grouping",
+    "title": "Option Grouping in Help Output",
+    "variation_axis": "Help Formatting & Output Rendering",
+    "summary": "Allow options to be grouped under custom headings in help output, improving readability for complex commands.",
+    "target_modules": [
+      "src/click/core.py",
+      "src/click/formatting.py"
+    ],
+    "public_api_changes": [
+      "Option parameter: group (string, optional)",
+      "HelpFormatter groups options by group label, defaulting to 'Options'"
+    ],
+    "edge_cases": [
+      "Options without a group specified",
+      "Multiple options with the same group",
+      "Ordering of groups and options within groups"
+    ],
+    "rationale": "Grouping options in help is a usability feature for large CLIs, not currently possible in Click. This is distinct from filtering or deprecation annotations."
+  },
+  {
+    "slug": "command-pre-post-hooks",
+    "title": "Pre- and Post-Invoke Command Hooks",
+    "variation_axis": "Command/Group Routing & Execution Lifecycle",
+    "summary": "Support user-defined functions to run before and after command invocation, enabling audit, logging, or dry-run behaviors.",
+    "target_modules": [
+      "src/click/core.py"
+    ],
+    "public_api_changes": [
+      "Command parameters: pre_invoke, post_invoke (callables or list of callables)",
+      "Hooks receive context and parameters, and can modify or abort execution"
+    ],
+    "edge_cases": [
+      "Exceptions in pre- or post-invoke hooks",
+      "Multiple hooks (chaining, order of execution)",
+      "Hooks modifying parameters or context"
+    ],
+    "rationale": "Lifecycle hooks are common in CLI frameworks for extensibility and instrumentation. This is distinct from command aliases or dry-run, and not present in Click."
+  }
+]

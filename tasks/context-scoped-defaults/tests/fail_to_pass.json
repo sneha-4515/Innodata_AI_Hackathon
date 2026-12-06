@@ -1,0 +1,11 @@
+{
+  "test_file": "tests/test_feature_context_scoped_defaults.py",
+  "tests": [
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_basic",
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_override_by_cli",
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_nested_inheritance",
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_callable",
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_precedence_over_default_map",
+    "tests/test_feature_context_scoped_defaults.py::test_context_scoped_default_type_casting"
+  ]
+}

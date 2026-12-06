@@ -1,0 +1,24 @@
+[build-system]
+requires = ["flit_core>=3.11,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "click-task-factory"
+version = "0.1.0"
+description = "Automated Harbor 0.25.x feature-development task factory for pallets/click"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=1.0.0",
+    "harbor==0.25.*",
+    "openai>=1.60.0",
+    "pydantic>=2.10.0",
+    "pytest>=8.0.0",
+    "tomli-w>=1.0.0",
+]
+
+[project.scripts]
+task-factory = "task_factory.cli:main"
+
+[tool.flit.module]
+name = "task_factory"
